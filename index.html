@@ -1,11 +1,593 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Teste Título</title>
+  <meta charset="UTF-8" />
+  <title>Moda Masculina</title>
+  <style>
+    /* Reset básico */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f0f2; /* branco meio escuro */
+      color: #111;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Topo */
+    header {
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border-bottom: 2px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #000;
+      user-select: none;
+    }
+    #perfil-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #222;
+      cursor: pointer;
+      user-select: none;
+    }
+    #jonas-btn {
+      background: transparent;
+      border: none;
+      color: #000;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-left: 20px;
+      font-weight: 600;
+      user-select: none;
+    }
+    #contato-topo {
+      margin-left: 30px;
+      font-size: 0.9rem;
+    }
+    #contato-topo a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 600;
+    }
+    #contato-topo a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout principal */
+    main {
+      flex: 1;
+      display: flex;
+      height: calc(100vh - 72px); /* tirar altura do header */
+      overflow: hidden;
+    }
+    /* Menu lateral */
+    nav {
+      width: 250px;
+      background: #111;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+      user-select: none;
+    }
+    nav h2 {
+      margin-bottom: 20px;
+      font-weight: 900;
+      font-size: 1.3rem;
+      border-bottom: 2px solid #555;
+      padding-bottom: 5px;
+    }
+    #categoria-lista {
+      flex: 1;
+      overflow-y: auto;
+    }
+    #categoria-lista button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: white;
+      padding: 10px;
+      text-align: left;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      transition: background-color 0.3s;
+    }
+    #categoria-lista button:hover,
+    #categoria-lista button.active {
+      background-color: #333;
+    }
+    #btn-add-categoria {
+      background-color: #007bff;
+      border: none;
+      padding: 10px;
+      color: white;
+      font-weight: 600;
+      margin-top: 15px;
+      cursor: pointer;
+      border-radius: 4px;
+      user-select: none;
+    }
+    #btn-add-categoria:hover {
+      background-color: #0056b3;
+    }
+
+    /* Conteúdo principal */
+    section#conteudo {
+      flex: 1;
+      background: #fff;
+      padding: 20px;
+      overflow-y: auto;
+      border-left: 2px solid #ddd;
+      position: relative;
+    }
+    section#conteudo h2 {
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: #111;
+      user-select: none;
+    }
+    #imagens-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .imagem-card {
+      width: 180px;
+      background: #f8f8f8;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 5px rgb(0 0 0 / 0.1);
+      user-select: none;
+    }
+    .imagem-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+    .imagem-info {
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      color: #222;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .imagem-info input[type="number"] {
+      width: 60px;
+      font-size: 0.9rem;
+      padding: 3px 5px;
+    }
+    .imagem-info input[readonly] {
+      background: transparent;
+      border: none;
+      color: #222;
+      font-weight: 700;
+      cursor: default;
+    }
+    .btn-remover-imagem {
+      background: #dc3545;
+      border: none;
+      color: white;
+      padding: 3px 6px;
+      font-size: 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 5px;
+      user-select: none;
+    }
+    .btn-remover-imagem:hover {
+      background: #b02a37;
+    }
+    #btn-add-imagem {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      user-select: none;
+    }
+    #btn-add-imagem:hover {
+      background-color: #0056b3;
+    }
+
+    /* Contato no rodapé */
+    footer {
+      background: white;
+      border-top: 2px solid #222;
+      padding: 15px 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #111;
+      user-select: none;
+    }
+    footer a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 10px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal para editar perfil */
+    #modal-perfil {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1500;
+    }
+    #modal-perfil .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 320px;
+      max-width: 90%;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    #modal-perfil label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    #modal-perfil input[type="file"] {
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+    #modal-perfil button {
+      padding: 8px 15px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #modal-perfil button:hover {
+      background: #0056b3;
+    }
+    #modal-perfil .btn-fechar {
+      margin-top: 10px;
+      background: #dc3545;
+    }
+    #modal-perfil .btn-fechar:hover {
+      background: #b02a37;
+    }
+
+    /* Scrollbars customizadas */
+    nav::-webkit-scrollbar,
+    #categoria-lista::-webkit-scrollbar,
+    section#conteudo::-webkit-scrollbar {
+      width: 8px;
+    }
+    nav::-webkit-scrollbar-thumb,
+    #categoria-lista::-webkit-scrollbar-thumb,
+    section#conteudo::-webkit-scrollbar-thumb {
+      background-color: #555;
+      border-radius: 4px;
+    }
+    nav::-webkit-scrollbar-track,
+    #categoria-lista::-webkit-scrollbar-track,
+    section#conteudo::-webkit-scrollbar-track {
+      background: #222;
+    }
+  </style>
 </head>
 <body>
-  <p>Teste de título na aba</p>
+
+<header>
+  <div style="display:flex; align-items:center;">
+    <h1>Moda Masculina</h1>
+    <div id="contato-topo" style="margin-left:30px;">
+      <a href="mailto:contato@modamasculina.com">contato@modamasculina.com</a>
+      <a href="#" id="whatsapp-topo" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+  <div style="display:flex; align-items:center;">
+    <img id="perfil-img" src="https://via.placeholder.com/50" alt="Foto Perfil" title="Clique para editar perfil (precisa de senha)" />
+    <button id="jonas-btn" title="Área de edição protegida">Jonas</button>
+  </div>
+</header>
+
+<main>
+  <nav>
+    <h2>Categorias</h2>
+    <div id="categoria-lista"></div>
+    <button id="btn-add-categoria">+ Adicionar Categoria</button>
+  </nav>
+
+  <section id="conteudo">
+    <h2 id="titulo-categoria">Selecione uma categoria</h2>
+    <div id="imagens-container"></div>
+    <button id="btn-add-imagem" style="display:none;">+ Adicionar Imagem</button>
+  </section>
+</main>
+
+<footer>
+  <a href="mailto:contato@modamasculina.com">contato@modamasculina.com</a>
+  <a href="#" id="whatsapp-footer" target="_blank">WhatsApp</a>
+</footer>
+
+<!-- Modal editar perfil -->
+<div id="modal-perfil">
+  <div class="modal-content">
+    <h3>Alterar Foto de Perfil</h3>
+    <input type="file" id="input-perfil" accept="image/*" />
+    <br />
+    <button id="btn-salvar-perfil">Salvar</button>
+    <button class="btn-fechar" id="btn-fechar-perfil">Cancelar</button>
+  </div>
+</div>
+
+<script>
+  // Senha para liberar edição
+  const senha = "1234";
+
+  // Estado da edição liberada ou não
+  let editavel = false;
+
+  // Dados armazenados localmente
+  let dados = {
+    perfilUrl: "https://via.placeholder.com/50",
+    categorias: [
+      {
+        nome: "Camisas",
+        imagens: [
+          { url: "https://via.placeholder.com/180x120?text=Camisa+1", preco: 120 },
+          { url: "https://via.placeholder.com/180x120?text=Camisa+2", preco: 95 }
+        ]
+      },
+      {
+        nome: "Calças",
+        imagens: [
+          { url: "https://via.placeholder.com/180x120?text=Calça+1", preco: 140 }
+        ]
+      }
+    ]
+  };
+
+  // Elementos do DOM
+  const perfilImg = document.getElementById("perfil-img");
+  const jonasBtn = document.getElementById("jonas-btn");
+  const categoriaLista = document.getElementById("categoria-lista");
+  const tituloCategoria = document.getElementById("titulo-categoria");
+  const imagensContainer = document.getElementById("imagens-container");
+  const btnAddCategoria = document.getElementById("btn-add-categoria");
+  const btnAddImagem = document.getElementById("btn-add-imagem");
+  const modalPerfil = document.getElementById("modal-perfil");
+  const inputPerfil = document.getElementById("input-perfil");
+  const btnSalvarPerfil = document.getElementById("btn-salvar-perfil");
+  const btnFecharPerfil = document.getElementById("btn-fechar-perfil");
+  const whatsappTopo = document.getElementById("whatsapp-topo");
+  const whatsappFooter = document.getElementById("whatsapp-footer");
+
+  let categoriaSelecionada = null;
+
+  // Atualizar WhatsApp com link e mensagem automática
+  const numeroWhats = "5511999999999"; // troque para seu número com DDI e DDD
+  const mensagemPadrao = encodeURIComponent("Olá! Gostaria de saber como funciona a loja.");
+
+  function atualizarLinksWhats() {
+    const url = `https://wa.me/${numeroWhats}?text=${mensagemPadrao}`;
+    whatsappTopo.href = url;
+    whatsappFooter.href = url;
+  }
+  atualizarLinksWhats();
+
+  // Renderiza lista de categorias
+  function renderizarCategorias() {
+    categoriaLista.innerHTML = "";
+    dados.categorias.forEach((cat, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = cat.nome;
+      btn.dataset.index = i;
+      btn.classList.toggle("active", i === categoriaSelecionada);
+      btn.addEventListener("click", () => {
+        categoriaSelecionada = i;
+        renderizarCategorias();
+        renderizarConteudo();
+      });
+      categoriaLista.appendChild(btn);
+    });
+  }
+
+  // Renderiza conteúdo da categoria selecionada
+  function renderizarConteudo() {
+    if (categoriaSelecionada === null) {
+      tituloCategoria.textContent = "Selecione uma categoria";
+      imagensContainer.innerHTML = "";
+      btnAddImagem.style.display = "none";
+      return;
+    }
+    const categoria = dados.categorias[categoriaSelecionada];
+    tituloCategoria.textContent = categoria.nome;
+    imagensContainer.innerHTML = "";
+
+    categoria.imagens.forEach((img, i) => {
+      const card = document.createElement("div");
+      card.className = "imagem-card";
+
+      const image = document.createElement("img");
+      image.src = img.url;
+      image.alt = categoria.nome + " imagem " + (i+1);
+      card.appendChild(image);
+
+      const info = document.createElement("div");
+      info.className = "imagem-info";
+
+      if(editavel){
+        // preço editável
+        const inputPreco = document.createElement("input");
+        inputPreco.type = "number";
+        inputPreco.min = 0;
+        inputPreco.value = img.preco;
+        inputPreco.addEventListener("change", e => {
+          const val = Number(e.target.value);
+          if(!isNaN(val) && val >= 0){
+            dados.categorias[categoriaSelecionada].imagens[i].preco = val;
+            salvarLocal();
+          }
+        });
+        info.appendChild(inputPreco);
+
+        // botão remover imagem
+        const btnRemover = document.createElement("button");
+        btnRemover.textContent = "X";
+        btnRemover.className = "btn-remover-imagem";
+        btnRemover.title = "Remover imagem";
+        btnRemover.addEventListener("click", () => {
+          dados.categorias[categoriaSelecionada].imagens.splice(i,1);
+          salvarLocal();
+          renderizarConteudo();
+        });
+        info.appendChild(btnRemover);
+      } else {
+        // preço somente leitura
+        const spanPreco = document.createElement("input");
+        spanPreco.type = "number";
+        spanPreco.value = img.preco;
+        spanPreco.readOnly = true;
+        info.appendChild(spanPreco);
+      }
+
+      card.appendChild(info);
+      imagensContainer.appendChild(card);
+    });
+
+    btnAddImagem.style.display = editavel ? "inline-block" : "none";
+  }
+
+  // Adiciona categoria nova
+  btnAddCategoria.addEventListener("click", () => {
+    if(!editavel){
+      alert("Para adicionar categorias, clique no botão Jonas e digite a senha.");
+      return;
+    }
+    const nome = prompt("Nome da nova categoria:");
+    if(nome && nome.trim().length > 0){
+      dados.categorias.push({nome: nome.trim(), imagens: []});
+      salvarLocal();
+      renderizarCategorias();
+    }
+  });
+
+  // Adiciona imagem nova
+  btnAddImagem.addEventListener("click", () => {
+    const url = prompt("URL da imagem:");
+    if(!url || url.trim().length === 0) return;
+    const preco = prompt("Preço do produto:");
+    const precoNum = Number(preco);
+    if(isNaN(precoNum) || precoNum < 0){
+      alert("Preço inválido.");
+      return;
+    }
+    dados.categorias[categoriaSelecionada].imagens.push({url: url.trim(), preco: precoNum});
+    salvarLocal();
+    renderizarConteudo();
+  });
+
+  // Botão Jonas para senha e liberar edição
+  jonasBtn.addEventListener("click", () => {
+    const entrada = prompt("Digite a senha para editar:");
+    if(entrada === senha){
+      editavel = true;
+      alert("Modo edição ativado!");
+      btnAddCategoria.style.display = "block";
+      renderizarCategorias();
+      renderizarConteudo();
+    } else {
+      alert("Senha incorreta.");
+    }
+  });
+
+  // Clique na foto do perfil abre modal para trocar imagem se no modo edição
+  perfilImg.addEventListener("click", () => {
+    if(!editavel){
+      alert("Clique no botão Jonas e digite a senha para editar.");
+      return;
+    }
+    modalPerfil.style.display = "flex";
+  });
+
+  // Salvar nova foto perfil
+  btnSalvarPerfil.addEventListener("click", () => {
+    const file = inputPerfil.files[0];
+    if(!file){
+      alert("Selecione uma imagem.");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = e => {
+      dados.perfilUrl = e.target.result;
+      perfilImg.src = dados.perfilUrl;
+      salvarLocal();
+      modalPerfil.style.display = "none";
+      inputPerfil.value = "";
+    };
+    reader.readAsDataURL(file);
+  });
+  btnFecharPerfil.addEventListener("click", () => {
+    modalPerfil.style.display = "none";
+    inputPerfil.value = "";
+  });
+
+  // Salvar dados no localStorage
+  function salvarLocal(){
+    localStorage.setItem("modaDados", JSON.stringify(dados));
+  }
+  // Carregar dados do localStorage
+  function carregarLocal(){
+    const dadosStr = localStorage.getItem("modaDados");
+    if(dadosStr){
+      try {
+        dados = JSON.parse(dadosStr);
+      } catch {
+        // ignorar erros
+      }
+    }
+  }
+
+  // Inicialização
+  carregarLocal();
+  perfilImg.src = dados.perfilUrl;
+  renderizarCategorias();
+  renderizarConteudo();
+
+  // Ao iniciar, btnAddCategoria fica oculto se não está editável
+  btnAddCategoria.style.display = "none";
+
+</script>
 </body>
 </html>
 
